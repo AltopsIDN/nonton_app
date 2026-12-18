@@ -29,6 +29,14 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Create .env file
+        env:
+          TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          printf 'TMDB_READ_ACCESS_TOKEN=%s\n' "$TMDB_READ_ACCESS_TOKEN" > .env
+          printf 'TMDB_API_KEY=%s\n' "$TMDB_API_KEY" >> .env
+
       - run: flutter build web --release --base-href "/nonton_app/"
 
       - uses: actions/upload-pages-artifact@v3
